@@ -1,0 +1,82 @@
+@model EMS_Project.ViewModels.EventVM
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Create Event</h2>
+
+    <form id="eventForm">
+        <div class="row mb-3">
+            <div class="col-md-2">
+                <label for="EventName" class="form-label">Event Name</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="EventName" name="EventName" required />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-2">
+                <label for="Description" class="form-label">Event Description</label>
+            </div>
+            <div class="col-md-4">
+                <textarea class="form-control" id="Description" name="Description" rows="3" required></textarea>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-2">
+                <label for="StartDate" class="form-label">Start Date</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" id="StartDate" name="StartDate" required />
+            </div>
+            <div class="col-md-2 text-md-end">
+                <label for="EndDate" class="form-label">End Date</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" id="EndDate" name="EndDate" required />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-2">
+                <label for="Organizer" class="form-label">Organizer</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="Organizer" name="Organizer" required />
+            </div>
+        </div>
+
+        <hr />
+        
+        <div class="d-flex mb-3">
+            <h4 class="me-3">Tickets</h4>
+            <button type="button" class="btn btn-secondary btn-sm" id="addTicket">Add new ticket</button>
+        </div>
+
+        <table class="table table-bordered border-dark" id="ticketTable">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Ticket No</th>
+                    <th>Price</th>
+                    <th style="width: 200px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows will be added here via jQuery -->
+            </tbody>
+        </table>
+
+        <div class="mt-4">
+            <button type="button" class="btn btn-outline-dark" id="saveEvent">Save Event</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/script/event.js" asp-append-version="true"></script>
+}
